@@ -53,3 +53,18 @@ def test_table_2_order_2_counts():
     assert len({key[::2] for key in models}) == 10  # "GSO projection" column
     assert len(unique) == 10
     assert sum(n == 4 for _, n in unique) == 5
+
+
+def test_supersymmetric_groups_match_table_1_of_the_2009_paper():
+    """Robinson, Cleaver and Hunziker 2009, Table 1 (factors compared in any order)."""
+    table_1 = {
+        4: {"SO(44)"},
+        8: {"SO(28)", "E8"},
+        12: {"SO(20)", "SO(24)"},
+        16: {"SO(12)", "SO(32)"},
+        20: {"SO(40)", "SU(2)"},
+    }
+    for n1, factors in table_1.items():
+        group, n_susy = build(n1, 0, 0)
+        assert n_susy == 4
+        assert set(group.split(" x ")) == factors
