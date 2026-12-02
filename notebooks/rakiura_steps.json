@@ -1,0 +1,11 @@
+{
+  "_about": "Where each notebook part counts on Rakiura. A PI links each part name to a step's checklist item under Settings > Notebook links, keyed by the notebook path. The notebooks carry no Rakiura ids.",
+  "notebooks": {
+    "01_build_layer1_order2.ipynb": {
+      "parts": {
+        "models-built": "Part 1 handed in",
+        "counts-compared": "Part 2 handed in"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[pytest]
+addopts = [
+    # Enable parallelization
+    "-n", "auto",
+]
+testpaths = ["tests"]

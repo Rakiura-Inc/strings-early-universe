@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+wheel-check/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+# What the notebooks write when they run
+handin/
+notebooks/handin/
+notebooks/executed/
