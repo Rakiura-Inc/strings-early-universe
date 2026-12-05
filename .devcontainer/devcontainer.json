@@ -1,0 +1,20 @@
+// GitHub Codespaces (and VS Code dev containers): the notebook opens in VS Code with Jupyter, ready to run.
+// Python 3.12, the version Colab runs. `make install` runs `uv sync`, which installs ffmodels from this
+// checkout, and the Rakiura helper, as the notebook's setup cell does in Colab.
+{
+  "name": "strings-early-universe",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "containerEnv": {
+    // The uv cache and the project sit on different disks in a codespace, so uv copies instead of linking.
+    "UV_LINK_MODE": "copy"
+  },
+  "postCreateCommand": "pipx install uv==0.13.7 && make install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}
